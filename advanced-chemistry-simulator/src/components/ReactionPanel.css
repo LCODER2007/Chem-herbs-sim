@@ -1,0 +1,460 @@
+.reaction-panel {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 24px;
+}
+
+.reaction-panel h2 {
+  margin-top: 0;
+  margin-bottom: 24px;
+  font-size: 24px;
+  color: #0084ff;
+  border-bottom: 2px solid #00D4FF;
+  padding-bottom: 12px;
+}
+
+.reaction-setup {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+  align-items: flex-start;
+}
+
+.reactant-selector {
+  flex: 1;
+}
+
+.reactant-selector h3 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.chemical-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 8px;
+}
+
+.chemical-option {
+  background: #f5f5f5;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 250ms ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
+.chemical-option:hover {
+  border-color: #0084FF;
+  background: #f0f8ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 132, 255, 0.1);
+}
+
+.chemical-option.selected {
+  background: #0084FF;
+  border-color: #0084FF;
+  color: white;
+}
+
+.chemical-name {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chemical-formula {
+  font-size: 11px;
+  opacity: 0.7;
+  font-family: monospace;
+}
+
+.chemical-option.selected .chemical-formula {
+  opacity: 0.9;
+}
+
+.reaction-operator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: bold;
+  color: #A020F0;
+  height: 100%;
+  min-height: 150px;
+}
+
+/* Compatibility Warning */
+.compatibility-warning {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  align-items: center;
+}
+
+.compatibility-warning.safe {
+  background: #E8F5E9;
+  border-left: 4px solid #4CAF50;
+  color: #2E7D32;
+}
+
+.compatibility-warning.warning {
+  background: #FFF3E0;
+  border-left: 4px solid #FF9500;
+  color: #E65100;
+}
+
+.compatibility-warning.danger {
+  background: #FFEBEE;
+  border-left: 4px solid #FF3333;
+  color: #C62828;
+}
+
+.risk-icon {
+  font-size: 18px;
+}
+
+/* Temperature Control */
+.temperature-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.temperature-control label {
+  font-weight: 600;
+  min-width: 80px;
+  color: #333;
+}
+
+.temperature-control input {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: #e0e0e0;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.temperature-control input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #0084FF;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 132, 255, 0.3);
+}
+
+.temperature-control input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #0084FF;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 132, 255, 0.3);
+}
+
+.temperature-value {
+  min-width: 120px;
+  text-align: right;
+  font-weight: 600;
+  color: #0084FF;
+}
+
+/* Start Reaction Button */
+.start-reaction-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #0084FF 0%, #00D4FF 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 250ms ease;
+  margin-bottom: 24px;
+}
+
+.start-reaction-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 132, 255, 0.4);
+}
+
+.start-reaction-btn.reacting {
+  animation: pulse 1s ease-in-out infinite;
+  background: linear-gradient(135deg, #A020F0 0%, #FF9500 100%);
+}
+
+.start-reaction-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(0, 132, 255, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(0, 132, 255, 0);
+  }
+}
+
+/* Reaction Results */
+.reaction-results {
+  padding: 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+  animation: slideIn 300ms ease;
+}
+
+.reaction-results.success {
+  background: #E8F5E9;
+  border-left: 4px solid #4CAF50;
+}
+
+.reaction-results.no-reaction {
+  background: #FCE4EC;
+  border-left: 4px solid #E91E63;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.results-header h3 {
+  margin: 0 0 16px 0;
+  font-size: 18px;
+}
+
+.reaction-results.success .results-header h3 {
+  color: #2E7D32;
+}
+
+.reaction-results.no-reaction .results-header h3 {
+  color: #C2185B;
+}
+
+/* Thermodynamics Panel */
+.thermodynamics-panel,
+.reaction-outcomes,
+.products-panel {
+  margin-top: 16px;
+}
+
+.thermodynamics-panel h4,
+.reaction-outcomes h4,
+.products-panel h4 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0084FF;
+}
+
+.property-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.property-card {
+  background: white;
+  padding: 12px;
+  border-radius: 6px;
+  border-left: 3px solid #0084FF;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.property-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.property-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0084FF;
+}
+
+.property-value.exothermic {
+  color: #FF6B35;
+}
+
+.property-value.endothermic {
+  color: #00D4FF;
+}
+
+.property-value.spontaneous {
+  color: #00DD77;
+}
+
+.property-value.non-spontaneous {
+  color: #FF9500;
+}
+
+.property-type {
+  font-size: 11px;
+  color: #999;
+}
+
+/* Reaction Outcomes */
+.outcome-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.outcome-item {
+  background: white;
+  padding: 12px;
+  border-radius: 6px;
+  text-align: center;
+  border: 1px solid #e0e0e0;
+}
+
+.outcome-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.outcome-value {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0084FF;
+}
+
+/* Products Panel */
+.products-list {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.product-item {
+  background: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.product-name {
+  font-weight: 600;
+  color: #0084FF;
+}
+
+.product-quantity {
+  color: #666;
+  font-size: 12px;
+}
+
+.product-state {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.product-state.state-solid {
+  background: #FFE0B2;
+  color: #E65100;
+}
+
+.product-state.state-liquid {
+  background: #B3E5FC;
+  color: #0277BD;
+}
+
+.product-state.state-gas {
+  background: #C8E6C9;
+  color: #1B5E20;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .reaction-setup {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .reaction-operator {
+    transform: rotate(90deg);
+    min-height: 40px;
+    margin: -12px 0;
+  }
+
+  .property-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .reaction-panel {
+    padding: 16px;
+  }
+
+  .chemical-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .property-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .outcome-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .temperature-control {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .temperature-control label,
+  .temperature-value {
+    min-width: unset;
+    text-align: left;
+  }
+}

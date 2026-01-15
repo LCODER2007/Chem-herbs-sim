@@ -1,0 +1,29 @@
+.visualization-3d {
+  width: 100%;
+  height: 100%;
+  min-height: 600px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #f5f5f5 0%, #fafafa 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.visualization-3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Responsive sizing */
+@media (max-width: 1024px) {
+  .visualization-3d {
+    min-height: 500px;
+  }
+}
+
+@media (max-width: 768px) {
+  .visualization-3d {
+    min-height: 400px;
+  }
+}

@@ -1,0 +1,368 @@
+import React, { useState, useEffect } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import type { RootState } from '../store';
+import {
+  setActiveWorkstation,
+  addWorkstation,
+  updateEnvironmentalConditions,
+} from '../store/slices/labSlice';
+import { addChemicals, addHerbs, addEquipments } from '../store/slices/databaseSlice';
+import { COMMON_CHEMICALS, ELEMENTS } from '../data/chemicals';
+import { NIGERIAN_HERBS } from '../data/herbs';
+import { LAB_EQUIPMENT } from '../data/equipment';
+import type { Workstation } from '../types';
+import Visualization3D from './Visualization3D';
+import MolecularViewer from './MolecularViewer';
+import ReactionPanel from './ReactionPanel';
+import AIAssistant from './AIAssistant';
+import ExportModal from './ExportModal';
+import './Laboratory.css';
+
+export const Laboratory: React.FC = () => {
+  const dispatch = useDispatch();
+  const workstations = useSelector((state: RootState) => state.lab.workstations);
+  const activeWorkstationId = useSelector((state: RootState) => state.lab.activeWorkstation);
+  const environmentalConditions = useSelector(
+    (state: RootState) => state.lab.environmentalConditions
+  );
+  const chemicals = useSelector((state: RootState) => state.database.chemicals);
+  const [initialized, setInitialized] = useState(false);
+  const [selectedChemical, setSelectedChemical] = useState(chemicals?.[0]);
+  const [showExportModal, setShowExportModal] = useState(false);
+
+  // Initialize databases
+  useEffect(() => {
+    if (!initialized) {
+      dispatch(addChemicals([...COMMON_CHEMICALS, ...ELEMENTS]));
+      dispatch(addHerbs(NIGERIAN_HERBS));
+      dispatch(addEquipments(LAB_EQUIPMENT));
+
+      // Create initial workstations
+      const initialWorkstations: Workstation[] = [
+        {
+          id: 'synthesis-1',
+          name: 'Synthesis Workstation',
+          type: 'synthesis',
+          equipment: LAB_EQUIPMENT.slice(0, 4),
+          materials: COMMON_CHEMICALS.slice(0, 3),
+          temperature: environmentalConditions.temperature,
+          pressure: environmentalConditions.pressure,
+        },
+        {
+          id: 'extraction-1',
+          name: 'Extraction Lab',
+          type: 'extraction',
+          equipment: LAB_EQUIPMENT.slice(3, 6),
+          materials: NIGERIAN_HERBS.slice(0, 2).map(h => ({
+            id: h.id,
+            name: h.botanicalName,
+            commonNames: h.commonNames,
+            formula: h.id,
+            molecularWeight: 0,
+            properties: {
+              meltingPoint: 0,
+              boilingPoint: 0,
+              density: 0,
+              solubility: {},
+              reactivity: [],
+              thermodynamicData: {
+                enthalpy: 0,
+                entropy: 0,
+                gibbsFreeEnergy: 0,
+                heatCapacity: 0,
+              },
+            },
+            safetyData: {
+              hazards: [],
+              incompatibleMaterials: [],
+              storageConditions: '',
+              disposalMethod: '',
+              firstAidMeasures: '',
+            },
+          })),
+          temperature: environmentalConditions.temperature,
+          pressure: environmentalConditions.pressure,
+        },
+        {
+          id: 'analysis-1',
+          name: 'Analysis Center',
+          type: 'spectroscopy',
+          equipment: LAB_EQUIPMENT.slice(6, 9),
+          materials: COMMON_CHEMICALS.slice(0, 2),
+          temperature: environmentalConditions.temperature,
+          pressure: environmentalConditions.pressure,
+        },
+      ];
+
+      initialWorkstations.forEach(ws => dispatch(addWorkstation(ws)));
+      if (!activeWorkstationId) {
+        dispatch(setActiveWorkstation('synthesis-1'));
+      }
+
+      setInitialized(true);
+    }
+  }, [dispatch, initialized, activeWorkstationId, environmentalConditions]);
+
+  const activeWorkstation = workstations.find(ws => ws.id === activeWorkstationId);
+
+  return (
+    <div className="laboratory-container">
+      <div className="lab-main">
+        {/* Left Sidebar - Workstations */}
+        <div className="workstation-sidebar">
+          <div className="sidebar-header">
+            <h3>📍 Workstations</h3>
+          </div>
+          <div className="workstation-list">
+            {workstations.map(ws => (
+              <button
+                key={ws.id}
+                className={`workstation-card ${activeWorkstationId === ws.id ? 'active' : ''}`}
+                onClick={() => dispatch(setActiveWorkstation(ws.id))}
+              >
+                <div className="ws-icon">
+                  {ws.type === 'synthesis' && '🧪'}
+                  {ws.type === 'extraction' && '🌿'}
+                  {ws.type === 'spectroscopy' && '🔬'}
+                  {ws.type === 'analysis' && '📊'}
+                  {ws.type === 'titration' && '📌'}
+                  {ws.type === 'distillation' && '⚗️'}
+                </div>
+                <div className="ws-info">
+                  <h4>{ws.name}</h4>
+                  <p className="ws-type">{ws.type}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* Environmental Controls */}
+          <div className="environmental-controls card">
+            <h4 className="control-title">🌍 Environment</h4>
+            <div className="control-item">
+              <label>Temperature (°C)</label>
+              <input
+                type="number"
+                value={Math.round(environmentalConditions.temperature)}
+                onChange={e =>
+                  dispatch(updateEnvironmentalConditions({ temperature: Number(e.target.value) }))
+                }
+                min={-50}
+                max={50}
+              />
+              <span className="control-value">{Math.round(environmentalConditions.temperature)}°C</span>
+            </div>
+            <div className="control-item">
+              <label>Pressure (atm)</label>
+              <input
+                type="number"
+                value={Math.round(environmentalConditions.pressure * 100) / 100}
+                onChange={e =>
+                  dispatch(updateEnvironmentalConditions({ pressure: Number(e.target.value) }))
+                }
+                min={0.5}
+                max={2}
+                step={0.1}
+              />
+              <span className="control-value">{environmentalConditions.pressure.toFixed(2)} atm</span>
+            </div>
+            <div className="control-item">
+              <label>Humidity (%)</label>
+              <input
+                type="number"
+                value={Math.round(environmentalConditions.humidity)}
+                onChange={e =>
+                  dispatch(updateEnvironmentalConditions({ humidity: Number(e.target.value) }))
+                }
+                min={0}
+                max={100}
+              />
+              <span className="control-value">{Math.round(environmentalConditions.humidity)}%</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Main Content Area */}
+        <div className="lab-content">
+          {activeWorkstation ? (
+            <>
+              {/* 3D Visualization Section */}
+              <div className="visualization-section">
+                <h3 className="section-title">🎨 3D Laboratory Environment</h3>
+                <Visualization3D />
+              </div>
+
+              <div className="workstation-header">
+                <div className="header-content">
+                  <h2>{activeWorkstation.name}</h2>
+                  <p className="workstation-desc">{activeWorkstation.type} Laboratory</p>
+                </div>
+                <div className="header-stats">
+                  <div className="stat-badge">
+                    <span className="stat-label">Equipment</span>
+                    <span className="stat-value">{activeWorkstation.equipment.length}</span>
+                  </div>
+                  <div className="stat-badge">
+                    <span className="stat-label">Materials</span>
+                    <span className="stat-value">{activeWorkstation.materials.length}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* 3D Visualization Section */}
+              <div className="visualization-section">
+                <h3 className="section-title">🎨 3D Laboratory Environment</h3>
+                <Visualization3D />
+              </div>
+
+              {/* Equipment Display */}
+              <div className="equipment-section">
+                <h3 className="section-title">🧪 Equipment Available</h3>
+                <div className="equipment-grid">
+                  {activeWorkstation.equipment.map(eq => (
+                    <div key={eq.id} className="equipment-card" style={{
+                      borderLeftColor: eq.color || '#0084FF'
+                    }}>
+                      <div className="equipment-header">
+                        <h4>{eq.name}</h4>
+                        <span className="equipment-type">{eq.type}</span>
+                      </div>
+                      <div className="equipment-specs">
+                        {eq.capacity && (
+                          <div className="spec-item">
+                            <span className="spec-label">Capacity:</span>
+                            <span className="spec-value">{eq.capacity}mL</span>
+                          </div>
+                        )}
+                        {eq.precision && (
+                          <div className="spec-item">
+                            <span className="spec-label">Precision:</span>
+                            <span className="spec-value">±{eq.precision}mL</span>
+                          </div>
+                        )}
+                        <div className="spec-item">
+                          <span className="spec-label">Material:</span>
+                          <span className="spec-value">{eq.specifications.material}</span>
+                        </div>
+                        {eq.specifications.maxTemperature && (
+                          <div className="spec-item">
+                            <span className="spec-label">Max Temp:</span>
+                            <span className="spec-value">{eq.specifications.maxTemperature}°C</span>
+                          </div>
+                        )}
+                      </div>
+                      <div className="equipment-actions">
+                        {eq.interactions.slice(0, 2).map(interaction => (
+                          <span key={interaction} className="interaction-tag">
+                            {interaction}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Materials Display */}
+              <div className="materials-section">
+                <h3 className="section-title">🧬 Materials in Use</h3>
+                <div className="materials-grid">
+                  {activeWorkstation.materials.slice(0, 4).map(material => (
+                    <div key={material.id} className="material-card">
+                      <div className="material-header">
+                        <h4>{material.name}</h4>
+                        <span className="formula">{material.formula}</span>
+                      </div>
+                      <div className="material-details">
+                        <p className="molecular-weight">
+                          <strong>MW:</strong> {material.molecularWeight.toFixed(3)} g/mol
+                        </p>
+                        <p className="state" style={{
+                          color: material.state === 'solid' ? '#FF9500' : material.state === 'liquid' ? '#0084FF' : '#00DD77'
+                        }}>
+                          <strong>State:</strong> {material.state}
+                        </p>
+                      </div>
+                      <button 
+                        className="btn btn-primary btn-sm"
+                        onClick={() => setSelectedChemical(material)}
+                      >
+                        View in 3D
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Molecular Viewer */}
+              <div className="molecular-section">
+                <h3 className="section-title">🧬 Molecular Structure</h3>
+                <div className="molecular-viewer-wrapper">
+                  {selectedChemical && (
+                    <>
+                      <div className="molecular-viewer-container">
+                        <MolecularViewer chemical={selectedChemical} width={400} height={400} />
+                      </div>
+                      <div className="molecular-info">
+                        <h4>{selectedChemical.name}</h4>
+                        <p className="formula"><strong>Formula:</strong> {selectedChemical.formula}</p>
+                        <p className="molecular-weight">
+                          <strong>MW:</strong> {selectedChemical.molecularWeight.toFixed(3)} g/mol
+                        </p>
+                        <p className="state" style={{
+                          color: selectedChemical.state === 'solid' ? '#FF9500' : 
+                                 selectedChemical.state === 'liquid' ? '#0084FF' : '#00DD77'
+                        }}>
+                          <strong>State:</strong> {selectedChemical.state}
+                        </p>
+                        {selectedChemical.properties?.solubility && (
+                          <p className="solubility">
+                            <strong>Solubility:</strong> {String(selectedChemical.properties.solubility)} g/100mL
+                          </p>
+                        )}
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              {/* Reaction Panel */}
+              <ReactionPanel />
+
+              {/* Quick Actions */}
+              <div className="quick-actions">
+                <h3 className="section-title">⚡ Quick Actions</h3>
+                <div className="action-buttons">
+                  <button className="btn btn-primary">
+                    <span>➕</span> Add Material
+                  </button>
+                  <button className="btn btn-primary">
+                    <span>🧪</span> Start Reaction
+                  </button>
+                  <button className="btn btn-primary">
+                    <span>📊</span> Analyze Sample
+                  </button>
+                  <button className="btn btn-primary">
+                    <span>💾</span> Save Experiment
+                  </button>
+                  <button className="btn btn-primary" onClick={() => setShowExportModal(true)}>
+                    <span>📈</span> Export Data
+                  </button>
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="empty-state">
+              <p className="empty-icon">🧪</p>
+              <h3>No Workstation Selected</h3>
+              <p>Select a workstation from the left sidebar to begin</p>
+            </div>
+          )}
+        </div>
+      </div>
+      <ExportModal isOpen={showExportModal} onClose={() => setShowExportModal(false)} />
+      <AIAssistant />
+    </div>
+  );
+};
+

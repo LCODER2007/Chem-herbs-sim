@@ -1,0 +1,411 @@
+/* Safety Monitor Styling */
+
+.safety-monitor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+/* Safety Section */
+.safety-section {
+  background: white;
+  border-radius: 8px;
+  border-left: 4px solid #e0e0e0;
+  overflow: hidden;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.safety-section.compatibility-section {
+  border-left-color: #FF3333;
+  background: #FFF5F5;
+}
+
+.safety-section.chemical-section {
+  border-left-color: #0084FF;
+  background: #F0F7FF;
+}
+
+/* Safety Header */
+.safety-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, rgba(0, 132, 255, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%);
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.safety-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.safety-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0084FF;
+  flex: 1;
+}
+
+.chemical-name {
+  font-size: 12px;
+  color: #666;
+  background: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}
+
+/* Safety Alert */
+.safety-alert {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  border-left: 4px solid;
+  align-items: flex-start;
+  margin: 12px 16px 0 16px;
+}
+
+.alert-icon {
+  font-size: 20px;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.alert-content {
+  flex: 1;
+}
+
+.alert-message {
+  margin: 0 0 8px 0;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.safety-alert.alert-danger {
+  background-color: #FF333320;
+  border-left-color: #FF3333;
+}
+
+.safety-alert.alert-warning {
+  background-color: #FF950020;
+  border-left-color: #FF9500;
+}
+
+.safety-alert.alert-caution {
+  background-color: #FFD70020;
+  border-left-color: #FFD700;
+}
+
+.safety-alert.alert-safe {
+  background-color: #00DD7720;
+  border-left-color: #00DD77;
+}
+
+/* Hazard Tags */
+.hazard-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.hazard-tag {
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.1);
+  color: #333;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Risk Badge */
+.risk-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  margin: 12px 16px 0 16px;
+  border-radius: 6px;
+  border-left: 4px solid;
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+
+.badge-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.badge-text {
+  font-size: 14px;
+}
+
+.score {
+  margin-left: auto;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* Safety Section Items */
+.safety-section-item {
+  padding: 12px 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.safety-section-item h4 {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Hazards Grid */
+.hazards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.hazard-item {
+  background: linear-gradient(135deg, #FF3333 0%, #FF6666 100%);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(255, 51, 51, 0.2);
+}
+
+/* Lists */
+.incompatibilities-list,
+.equipment-list,
+.precautions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.incompatibilities-list li,
+.equipment-list li,
+.precautions-list li {
+  padding: 8px 12px;
+  background: rgba(0, 132, 255, 0.1);
+  border-left: 3px solid #0084FF;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.equipment-list li {
+  background: rgba(0, 212, 255, 0.1);
+  border-left-color: #00D4FF;
+}
+
+.precautions-list li {
+  background: rgba(160, 32, 240, 0.1);
+  border-left-color: #A020F0;
+}
+
+.more-items {
+  color: #666;
+  font-style: italic;
+  background: rgba(0, 0, 0, 0.05) !important;
+  border-left-color: #ccc !important;
+}
+
+/* Emergency Section */
+.safety-section-item.emergency {
+  background: linear-gradient(135deg, #FF333310 0%, #FF666610 100%);
+  border-left: 3px solid #FF3333;
+}
+
+.safety-section-item.emergency h4 {
+  color: #FF3333;
+}
+
+.safety-section-item.emergency p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* Danger Notice */
+.danger-notice {
+  margin: 12px 16px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #FF3333 0%, #FF6666 100%);
+  color: white;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: 0 4px 12px rgba(255, 51, 51, 0.3);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* Safety Footer */
+.safety-footer {
+  padding: 12px 16px;
+  border-top: 1px solid #e0e0e0;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 0 0 8px 8px;
+}
+
+.references {
+  margin: 0;
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .safety-monitor {
+    gap: 10px;
+  }
+
+  .safety-section {
+    border-radius: 6px;
+  }
+
+  .safety-header {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .safety-header h3 {
+    font-size: 14px;
+  }
+
+  .chemical-name {
+    font-size: 11px;
+    max-width: 100px;
+  }
+
+  .safety-alert {
+    margin: 10px 12px 0 12px;
+    padding: 10px 12px;
+  }
+
+  .alert-icon {
+    font-size: 18px;
+  }
+
+  .alert-message {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .hazards-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 6px;
+  }
+
+  .hazard-item {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+
+  .safety-section-item {
+    padding: 10px 12px;
+  }
+
+  .safety-section-item h4 {
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+
+  .incompatibilities-list li,
+  .equipment-list li,
+  .precautions-list li {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .danger-notice {
+    margin: 10px 12px;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .safety-footer {
+    padding: 10px 12px;
+  }
+
+  .references {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .safety-header {
+    flex-wrap: wrap;
+  }
+
+  .safety-header h3 {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+
+  .chemical-name {
+    order: 3;
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .risk-badge {
+    flex-direction: column;
+  }
+
+  .score {
+    margin-left: 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  .hazards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hazard-item {
+    width: 100%;
+  }
+}
